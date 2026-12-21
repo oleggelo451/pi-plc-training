@@ -1,0 +1,273 @@
+[
+    {
+        "id": "8a8108e227096855",
+        "type": "tab",
+        "label": "Поток 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "46d0d4b494772d9c",
+        "type": "tab",
+        "label": "Поток 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3befb74961d21365",
+        "type": "websocket-listener",
+        "path": "/ws/esp32",
+        "wholemsg": "false"
+    },
+    {
+        "id": "d25badfd9b234994",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "0ba5c64f27a0b1dd",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "c8250213128345fa",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "d25badfd9b234994",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "0ba5c64f27a0b1dd",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8f58d211a1291d7f",
+        "type": "ui-group",
+        "name": "Group Name",
+        "page": "c8250213128345fa",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "7f7d0ba66c730e8a",
+        "type": "websocket-listener",
+        "path": "/ws/esp32",
+        "wholemsg": "false"
+    },
+    {
+        "id": "a1515884a649ee54",
+        "type": "websocket-client",
+        "path": "/ws/esp32",
+        "tls": "",
+        "wholemsg": "false",
+        "hb": "0",
+        "subprotocol": "",
+        "headers": []
+    },
+    {
+        "id": "d5983fbcd5e0a92b",
+        "type": "websocket in",
+        "z": "8a8108e227096855",
+        "name": "",
+        "server": "3befb74961d21365",
+        "client": "",
+        "x": 320,
+        "y": 100,
+        "wires": [
+            [
+                "ea25bd7940963dde",
+                "84a6bea8e65708aa",
+                "b16eeec8b49a62a5"
+            ]
+        ]
+    },
+    {
+        "id": "ea25bd7940963dde",
+        "type": "debug",
+        "z": "8a8108e227096855",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "84a6bea8e65708aa",
+        "type": "ui-chart",
+        "z": "8a8108e227096855",
+        "group": "8f58d211a1291d7f",
+        "name": "график",
+        "label": "Массив данных",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "y",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "15",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 640,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b16eeec8b49a62a5",
+        "type": "websocket out",
+        "z": "8a8108e227096855",
+        "name": "",
+        "server": "3befb74961d21365",
+        "client": "",
+        "x": 320,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "9652975312d59b87",
+        "type": "websocket in",
+        "z": "46d0d4b494772d9c",
+        "name": "",
+        "server": "7f7d0ba66c730e8a",
+        "client": "",
+        "x": 440,
+        "y": 320,
+        "wires": [
+            [
+                "2c7c56b72fa45efe"
+            ]
+        ]
+    },
+    {
+        "id": "2c7c56b72fa45efe",
+        "type": "websocket out",
+        "z": "46d0d4b494772d9c",
+        "name": "",
+        "server": "",
+        "client": "a1515884a649ee54",
+        "x": 440,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "560eb247e2876bf7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]

@@ -5,3 +5,14 @@
 node_modules/
 .DS_Store
 Thumbs.db
+*.opt
+*.precompile
+*_project
+*AllUsers*
+*-DESKTOP-*
+*.boo
+*.bootinfo
+*.com
+*.ci
+*.pro~
+*.project~

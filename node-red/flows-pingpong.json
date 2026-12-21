@@ -1,0 +1,369 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "43e9e65bbb34e6e5",
+        "type": "mqtt-broker",
+        "name": "ESP",
+        "broker": "host.docker.internal",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "47a5f6f986f68e99",
+        "type": "delay",
+        "z": "f6f2187d.f17ca8",
+        "name": "Задержка А->В",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 540,
+        "y": 240,
+        "wires": [
+            [
+                "92b6698af95f7ce4",
+                "3aa3811b7ceca320"
+            ]
+        ]
+    },
+    {
+        "id": "240297a7890b2411",
+        "type": "delay",
+        "z": "f6f2187d.f17ca8",
+        "name": "Задержка В->А",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 500,
+        "y": 600,
+        "wires": [
+            [
+                "eda541f46b5bf52f"
+            ]
+        ]
+    },
+    {
+        "id": "80809e792cc00c63",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "График А",
+        "func": "let offset = context.get('offset_A') || 0;\nlet arr = msg.payload.data;\nlet msgs = [];\nfor (let i = 0; i < arr.length; i++) {\n    msgs.push({\n        payload: { x: offset + i, y: arr[i] },\n        topic: \"ESP A\"\n    });\n}\ncontext.set('offset_A', offset + arr.length);\nreturn [msgs];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 380,
+        "wires": [
+            [
+                "499d4efecf9926ff"
+            ]
+        ]
+    },
+    {
+        "id": "a40bebfdce45145e",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "График В",
+        "func": "let offset = context.get('offset_B') || 0;\nlet arr = msg.payload.data;\nlet msgs = [];\nfor (let i = 0; i < arr.length; i++) {\n    msgs.push({\n        payload: { x: offset + i, y: arr[i] },\n        topic: \"ESP B\"\n    });\n}\ncontext.set('offset_B', offset + arr.length);\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 800,
+        "wires": [
+            [
+                "e0f299ccb9695830"
+            ]
+        ]
+    },
+    {
+        "id": "a587b01c1246029c",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "От ESP A",
+        "topic": "esp/A_out",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "43e9e65bbb34e6e5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 360,
+        "wires": [
+            [
+                "47a5f6f986f68e99",
+                "80809e792cc00c63",
+                "229282a7cdaa17e2",
+                "44bcc3b1714ffda1"
+            ]
+        ]
+    },
+    {
+        "id": "1d817afab04fd70d",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "От ESP B",
+        "topic": "esp/B_out",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "43e9e65bbb34e6e5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 260,
+        "y": 700,
+        "wires": [
+            [
+                "240297a7890b2411",
+                "a40bebfdce45145e",
+                "60cb127a1914d218"
+            ]
+        ]
+    },
+    {
+        "id": "92b6698af95f7ce4",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "К ESP B",
+        "topic": "esp/B_in",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "43e9e65bbb34e6e5",
+        "x": 740,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "eda541f46b5bf52f",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "К ESP A",
+        "topic": "esp/A_in",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "43e9e65bbb34e6e5",
+        "x": 700,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "229282a7cdaa17e2",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "3aa3811b7ceca320",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "499d4efecf9926ff",
+        "type": "delay",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "0.2",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 740,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e0f299ccb9695830",
+        "type": "delay",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "0.1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 720,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "44bcc3b1714ffda1",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "function 1",
+        "func": "if (msg.payload && msg.payload.data) {\n    msg.payload = msg.payload.data[5]; // Берем 5-й элемент массива (это число 5)\n}\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 100,
+        "wires": [
+            [
+                "89034bcffcd41777"
+            ]
+        ]
+    },
+    {
+        "id": "60cb127a1914d218",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "function 2",
+        "func": "if (msg.payload && msg.payload.data) {\n    msg.payload = msg.payload.data[5]; // Берем 5-й элемент массива (это число 5)\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 540,
+        "wires": [
+            [
+                "47c0dd3d57305a4f"
+            ]
+        ]
+    },
+    {
+        "id": "89034bcffcd41777",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "esp/A/value",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "43e9e65bbb34e6e5",
+        "x": 530,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "47c0dd3d57305a4f",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "esp/B/value",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "43e9e65bbb34e6e5",
+        "x": 470,
+        "y": 540,
+        "wires": []
+    }
+]
